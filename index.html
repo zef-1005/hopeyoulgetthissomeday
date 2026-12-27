@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Harshitha — Between Blue Roses &amp; Moonlight</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23101830'/%3E%3Ccircle cx='16' cy='14' r='6' fill='%236c98db'/%3E%3Cpath d='M16 20v6' stroke='%235d806a' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=La+Belle+Aurore&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-viewport 3D WebGL Moonlit World & 3D Envelope -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- Subtle Sound Toggle -->
+  <button
+    id="sound-toggle"
+    class="sound-toggle"
+    type="button"
+    aria-label="Toggle soft night piano chimes"
+  >
+    <svg class="sound-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <span class="sound-label">Night Chimes</span>
+  </button>
+
+  <!-- Subtle Interactive Envelope Hint -->
+  <div id="envelope-hud" class="envelope-hud">
+    <button id="open-letter-trigger" class="envelope-hint-btn" type="button">
+      Click the letter to break the seal &amp; read
+    </button>
+  </div>
+
+  <!-- Crisp Handcrafted Cotton Stationery View (shown smoothly as the 3D letter unfolds) -->
+  <main id="letter-overlay" class="letter-overlay" aria-hidden="true">
+    <article class="letter-sheet" aria-label="A letter for Harshitha">
+      <!-- Hand-painted Watercolor Blue Rose Vignette -->
+      <header class="letter-header">
+        <div class="watercolor-rose" aria-hidden="true">
+          <svg viewBox="0 0 200 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wcStem" x1="100" y1="48" x2="94" y2="98" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#486754" />
+                <stop offset="1" stop-color="#6e8d79" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="petalDark" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#5d88c9" stop-opacity="0.88" />
+                <stop offset="100%" stop-color="#2c497d" stop-opacity="0.82" />
+              </linearGradient>
+              <linearGradient id="petalMid" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#96baf0" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#4b75b8" stop-opacity="0.84" />
+              </linearGradient>
+              <linearGradient id="petalLight" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#d6e7fc" stop-opacity="0.94" />
+                <stop offset="100%" stop-color="#7aa3df" stop-opacity="0.85" />
+              </linearGradient>
+            </defs>
+            <!-- Botanical stem & organic leaves -->
+            <path d="M100 50C100 66 97 82 93 99" stroke="url(#wcStem)" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M98 70C84 69 73 61 74 52C82 52 92 59 98 70Z" fill="#5b7c68" fill-opacity="0.72" />
+            <path d="M97 76C111 74 121 65 119 56C111 58 102 65 97 76Z" fill="#496855" fill-opacity="0.68" />
+            <path d="M99 54C91 56 85 53 84 48C90 48 95 50 99 54Z" fill="#63846f" fill-opacity="0.75" />
+            <path d="M101 54C109 56 115 53 116 48C110 48 105 50 101 54Z" fill="#52725e" fill-opacity="0.75" />
+
+            <!-- Soft outer watercolor rose petals -->
+            <path d="M100 13C84 12 72 22 74 36C75 46 86 52 100 52C114 52 125 46 126 36C128 22 116 12 100 13Z" fill="url(#petalDark)" />
+            <path d="M77 25C68 30 68 43 79 49C88 53 96 50 94 42C92 33 84 22 77 25Z" fill="url(#petalMid)" />
+            <path d="M123 25C132 30 132 43 121 49C112 53 104 50 106 42C108 33 116 22 123 25Z" fill="url(#petalMid)" />
+
+            <!-- Spiraling inner petals -->
+            <path d="M84 21C92 14 110 16 114 27C117 36 108 45 96 44C84 43 78 29 84 21Z" fill="url(#petalMid)" />
+            <path d="M88 26C94 20 108 22 110 31C111 38 102 42 94 40C87 38 84 31 88 26Z" fill="url(#petalLight)" />
+            <path d="M93 28C97 24 105 26 104 32C103 36 96 37 93 34C91 32 91 30 93 28Z" fill="#2c4a7d" fill-opacity="0.58" />
+            <path d="M94 29C98 27 103 29 101 32" stroke="#eef6ff" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </div>
+        <p class="letter-dateline">Written beneath quiet skies</p>
+        <h1 class="letter-salutation">To Harshitha,</h1>
+      </header>
+
+      <div class="letter-body">
+        <p class="stanza">
+          I wonder how the stars would look<br />
+          if I could share their skies with you,<br />
+          how long the nights would feel<br />
+          if every little thought could lead to you.
+        </p>
+
+        <p class="stanza">
+          I wish our conversations had no endings,<br />
+          no hurried goodbyes, no watching time,<br />
+          just two wandering souls with endless stories,<br />
+          and nowhere else they’d rather be that night.
+        </p>
+
+        <p class="stanza">
+          And isn’t it strange,<br />
+          how someone can mean so much<br />
+          without ever knowing the weight they carry?<br />
+          How I can find you in the smallest things,<br />
+          in songs, in skies, in passing memories.
+        </p>
+
+        <p class="stanza">
+          I’ve wanted to be there,<br />
+          not just in the moments that are easy,<br />
+          but in the quiet, difficult ones, too.<br />
+          To be someone you could turn to,<br />
+          someone who would listen,<br />
+          someone who could make the world<br />
+          feel a little less heavy for you.
+        </p>
+
+        <p class="stanza">
+          Yet here I am,<br />
+          somewhere between wanting to be closer<br />
+          and being afraid to come too near.
+        </p>
+
+        <p class="stanza">
+          I envy the ordinary moments<br />
+          that others get to share with you.<br />
+          The laughter I only hear about,<br />
+          the stories I never get to know,<br />
+          the little pieces of your everyday<br />
+          that I wish had somewhere to go.
+        </p>
+
+        <p class="stanza stanza-standout">
+          And still, I root for you.
+        </p>
+
+        <p class="stanza">
+          Even when a part of me wonders<br />
+          why I couldn’t be there,<br />
+          even when seeing you happy<br />
+          reminds me of everything I wish I shared.
+        </p>
+
+        <div class="ink-divider" aria-hidden="true">&middot;&ensp;&middot;&ensp;&middot;</div>
+
+        <p class="stanza">
+          I have built castles out of conversations,<br />
+          found entire summers in a smile,<br />
+          planted blue roses in impossible gardens,<br />
+          and dreamed of staying for a while.
+        </p>
+
+        <p class="stanza">
+          Sometimes I wonder if I’m dreaming too much,<br />
+          if I’ve mistaken a little warmth for sunlight,<br />
+          if I’m chasing a beautiful horizon<br />
+          that was never meant to be mine.
+        </p>
+
+        <p class="stanza">
+          But tell me, how does one explain<br />
+          the things that never find their way into words?<br />
+          The affection that has nowhere to settle,<br />
+          the thousand things left unheard,<br />
+          the wish to be someone’s home<br />
+          when you don’t even know<br />
+          if there’s a place for you in their world.
+        </p>
+
+        <p class="stanza">
+          I wish I could love you without wondering,<br />
+          speak without rehearsing every line,<br />
+          stay a little longer without feeling guilty,<br />
+          and not have to hide that I wish you were mine.
+        </p>
+
+        <p class="stanza">
+          But I cannot write your story for you,<br />
+          nor ask the stars to change their course.<br />
+          You have a sky of your own to wander,<br />
+          and I would never want to be its storm.
+        </p>
+
+        <div class="ink-divider" aria-hidden="true">&middot;&ensp;&middot;&ensp;&middot;</div>
+
+        <p class="stanza stanza-emphasis">
+          So fly, Harshitha.<br />
+          Higher than the dreams you’ve ever known.<br />
+          Find the places that make your heart sing,<br />
+          and never be afraid to call them home.
+        </p>
+
+        <p class="stanza">
+          And if life is kind enough someday<br />
+          to let our paths intertwine,<br />
+          I hope we find a thousand little moments<br />
+          that once existed only in my mind.
+        </p>
+
+        <p class="stanza">
+          Until then,<br />
+          I’ll keep a little piece of this somewhere,<br />
+          between the blue roses and the moonlight,<br />
+          between everything I wish could be<br />
+          and everything I cannot ask life to be.
+        </p>
+
+        <p class="stanza stanza-closing">
+          For I never wished to own your sunshine.<br />
+          I only wished, sometimes,<br />
+          that I could stand beside you<br />
+          and feel its warmth, too.
+        </p>
+      </div>
+
+      <footer class="letter-footer">
+        <p class="letter-postscript">
+          Kept gently, between the blue roses and the moonlight.
+        </p>
+      </footer>
+    </article>
+
+    <div class="stationery-controls">
+      <button id="release-petal-btn" class="control-link" type="button">
+        Release a blue rose petal to the sky
+      </button>
+      <span class="control-sep" aria-hidden="true">&bull;</span>
+      <button id="fold-letter-btn" class="control-link" type="button">
+        Fold &amp; seal the letter again
+      </button>
+    </div>
+    <p id="petal-note" class="petal-note" role="status" aria-live="polite"></p>
+  </main>
+
+  <script src="vendor/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
